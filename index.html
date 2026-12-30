@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#211923" />
+<title>Our little year ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap');
+:root{--night:#211923;--wine:#713b4a;--cream:#f6ead8;--gold:#e8c78c;--ink:#513b3b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Manrope, sans-serif;overflow-x:hidden}button{font:inherit}.scene{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#6b4a45 0%,#34252e 44%,#211923 100%)}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 18%,#f8d99a20,transparent 18%),radial-gradient(circle at 85% 25%,#f8d99a18,transparent 20%),radial-gradient(circle at 50% 70%,#a76c6b18,transparent 32%)}
+.lights{position:absolute;top:0;left:0;right:0;height:110px;display:flex;justify-content:space-around;pointer-events:none;opacity:.95}.lights i{height:62px;width:1px;background:#b69a76;position:relative}.lights i:after{content:'';position:absolute;bottom:-7px;left:-4px;width:9px;height:12px;border-radius:50%;background:#ffe4a1;box-shadow:0 0 10px 4px #f5d28c99,0 0 30px 8px #e7b96955;animation:twinkle 2.4s infinite alternate}.lights i:nth-child(2n):after{animation-delay:.8s}.lights i:nth-child(3n):after{animation-delay:1.4s}@keyframes twinkle{from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.flake{position:absolute;top:-15px;color:#fff4dd;opacity:.7;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(25px,110vh,0) rotate(360deg)}}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 22px 55px;position:relative;z-index:1}.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:10px;color:#e7c99a;margin-bottom:18px}.hero h1{font:italic 500 clamp(48px,10vw,94px)/.95 'Cormorant Garamond',serif;margin:0;color:#fff0d9;text-shadow:0 5px 35px #e8c78c30}.hero p{font:italic 22px 'Cormorant Garamond',serif;color:#e8d4c0;margin:18px 0 35px}.envelope-wrap{perspective:1000px;margin:5px auto 20px}.envelope{width:min(310px,78vw);height:195px;position:relative;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 18px 25px #09070a80);transition:transform .35s;transform-style:preserve-3d}.envelope:hover{transform:translateY(-5px)}.env-back{position:absolute;inset:0;background:#a76a65;border-radius:7px}.env-paper{position:absolute;width:86%;height:83%;left:7%;top:4%;z-index:1;background:#f8eddc;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#784753;font:italic 23px 'Cormorant Garamond',serif;transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #5b333344}.env-front{position:absolute;inset:0;z-index:2;background:#bd8278;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:7px}.env-flap{position:absolute;inset:0;z-index:4;background:#d29a88;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;backface-visibility:hidden;transition:transform .7s ease,opacity .45s ease}.seal{position:absolute;z-index:3;left:50%;top:54%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#e9c68f;color:#8a4c50;display:grid;place-items:center;font-size:19px;box-shadow:0 2px 8px #57323b55;transition:opacity .3s}.envelope.open .env-flap{transform:rotateX(180deg);opacity:0;pointer-events:none}.envelope.open .env-paper{transform:translateY(-105px)}.envelope.open .seal{opacity:0}.hint{font-size:11px;letter-spacing:.12em;color:#d8c3b2;text-transform:uppercase}.scroll-note{position:absolute;bottom:24px;font-size:10px;letter-spacing:.25em;color:#bca79b}
+.section{padding:85px 20px;max-width:1050px;margin:auto;position:relative;z-index:1}.section-head{text-align:center;margin-bottom:38px}.kicker{font-size:10px;letter-spacing:.3em;color:#d9b77e;text-transform:uppercase}.section h2{font:italic 500 clamp(38px,7vw,58px) 'Cormorant Garamond',serif;margin:8px 0;color:#fff0d9}.sub{font:italic 19px 'Cormorant Garamond',serif;color:#cbb7a9}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.polaroid{background:#f4e8d7;padding:10px 10px 34px;box-shadow:0 12px 28px #09070a55;transform:rotate(var(--r));transition:transform .3s,box-shadow .3s;cursor:pointer}.polaroid:hover{transform:rotate(0) translateY(-7px);box-shadow:0 18px 35px #09070a77}.polaroid img{width:100%;height:250px;object-fit:contain;object-position:center;display:block;background:#e9ddce}.polaroid figcaption{text-align:center;color:#73534e;font:italic 17px 'Cormorant Garamond',serif;padding-top:9px}.letter-section{padding-top:65px;padding-bottom:110px}.letter{max-width:720px;margin:auto;background:linear-gradient(145deg,#fbf1e2,#f0dfc9);color:var(--ink);padding:clamp(25px,6vw,58px);border-radius:5px;box-shadow:0 25px 70px #08060980;position:relative}.letter:before{content:'✦';position:absolute;top:15px;left:50%;transform:translateX(-50%);color:#bb8b66}.letter-top{text-align:center;color:#a17859;letter-spacing:.25em;font-size:9px;margin:10px 0 25px}.letter h3{text-align:center;font:italic 500 38px 'Cormorant Garamond',serif;color:#7b4650;margin:0 0 22px}.letter-body{white-space:pre-line;font:500 clamp(18px,2.5vw,22px)/1.65 'Cormorant Garamond',serif}.signature{text-align:center;font:italic 27px 'Cormorant Garamond',serif;color:#934e5b;margin-top:27px}.footer{text-align:center;padding:25px 20px 45px;color:#a9948c;font:italic 18px 'Cormorant Garamond',serif;position:relative;z-index:1}.heart{color:#d88c91}.hidden{display:none!important}.enter-btn{border:1px solid #d6b78a;color:#f7e8d4;background:#ffffff0a;border-radius:30px;padding:12px 22px;margin-top:14px;cursor:pointer;transition:.25s}.enter-btn:hover{background:#d6b78a;color:#2b2028}.lightbox{position:fixed;inset:0;background:#100d12eF;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.lightbox.show{display:flex}.lightbox img{max-width:min(92vw,850px);max-height:85vh;object-fit:contain;border:9px solid #f5e8d5;box-shadow:0 20px 70px #000}.close{position:absolute;top:18px;right:22px;border:0;background:none;color:#fff;font-size:34px;cursor:pointer}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:13px}.polaroid{padding:7px 7px 27px}.polaroid img{height:190px}.polaroid:nth-child(7){grid-column:1/-1;width:72%;justify-self:center}.section{padding-top:65px;padding-bottom:65px}.hero p{font-size:19px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr 1fr}.polaroid img{height:155px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+<section class="scene" id="home">
+ <div class="glow"></div><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="hero">
+  <div class="eyebrow">✧ 31 декабря · наша маленькая история ✧</div>
+  <h1>Our little<br>year</h1>
+  <p>Для тебя, моя любимая</p>
+  <div class="envelope-wrap"><button class="envelope" id="envelope" aria-label="Открыть письмо">
+   <span class="env-back"></span><span class="env-paper">Для тебя ❤️</span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♥</span>
+  </button></div>
+  <div class="hint" id="hint">Нажми на конверт, чтобы открыть</div>
+  <button class="enter-btn hidden" id="goMemories">Открыть нашу историю ↓</button>
+ </div><div class="scroll-note">MADE WITH LOVE · ✦</div>
+</section>
+<section class="section" id="memories">
+ <div class="section-head"><div class="kicker">little moments, big memories</div><h2>Наши воспоминания</h2><div class="sub">Моменты, которые хочется сохранить ✨</div></div>
+ <div class="gallery">
+  <figure class="polaroid" style="--r:-2deg"><img src="assets/photo-1.jpg" alt="Наше воспоминание 1"><figcaption>мы сааамааая милая парочка ♡</figcaption></figure>
+  <figure class="polaroid" style="--r:2deg"><img src="assets/photo-2.jpg" alt="Наше воспоминание 2"><figcaption>ты и я</figcaption></figure>
+  <figure class="polaroid" style="--r:-1deg"><img src="assets/photo-3.jpg" alt="Наше воспоминание 3"><figcaption>кусь кусь ✧</figcaption></figure>
+  <figure class="polaroid" style="--r:2deg"><img src="assets/photo-4.jpg" alt="Наше воспоминание 4"><figcaption>улыбки, которые греют</figcaption></figure>
+  <figure class="polaroid" style="--r:-2deg"><img src="assets/photo-5.jpg" alt="Наше воспоминание 5"><figcaption>мьммьмьмьмьмьмьмьмьмь</figcaption></figure>
+  <figure class="polaroid" style="--r:1deg"><img src="assets/photo-6.jpg" alt="Наше воспоминание 6"><figcaption>мымымымымымымымы♡</figcaption></figure>
+  <figure class="polaroid" style="--r:-1deg"><img src="assets/photo-7.jpg" alt="Наше воспоминание 7"><figcaption>и пусть таких моментов будет больше</figcaption></figure>
+ </div>
+</section>
+<section class="section letter-section" id="letter">
+ <div class="section-head"><div class="kicker">a little letter from me to you</div><h2>Несколько слов для тебя</h2><div class="sub">Открой и прочитай не спеша 💌</div></div>
+ <article class="letter">
+  <div class="letter-top">✦ HAPPY NEW YEAR ✦</div>
+  <h3>Моей самой яркой звёздочке</h3>
+  <div class="letter-body">Любимая моя,поздравляю тебя с новым годом.Не смотря на то что этот год начался не так уж и приятно,я бесконечно благодарен судьбе что мы с тобой сошлись снова.Спасибр тебе огромное что ты настолько разукрасила мой серый год.Те краски которые ты подарила моей жизни я не видел ещё нигде.Ты моя саамая яркая звёздочка на небе.Я никогда не пожалею что я когдато полюбил именно тебя.Я желаю тебе самых лучших дней в этом новом году,и очень надеюсь что ты хочешь чтобы я был в них вместе с тобой синнабончик мой.Обещяю тебе что этот год бужет таким же ярким и красочным как ты.Люблю тебя солнышко❤️</div>
+  <div class="signature">Люблю тебя, солнышко ❤️</div>
+ </article>
+</section>
+</main>
+<footer class="footer">Пусть впереди нас ждёт ещё много счастливых моментов <span class="heart">♥</span></footer>
+<div class="lightbox" id="lightbox"><button class="close" id="close" aria-label="Закрыть">×</button><img id="lightboxImg" alt="Увеличенная фотография"></div>
+<script>
+const envelope=document.getElementById('envelope'), hint=document.getElementById('hint'), go=document.getElementById('goMemories');
+envelope.addEventListener('click',()=>{envelope.classList.add('open');hint.textContent='Письмо для тебя открыто ♥';go.classList.remove('hidden')});
+go.addEventListener('click',()=>document.getElementById('memories').scrollIntoView({behavior:'smooth'}));
+const snow=document.getElementById('snow');for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=['❄','✦','·'][i%3];f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*12)+'px';f.style.animationDuration=(9+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+const lightbox=document.getElementById('lightbox'), lbImg=document.getElementById('lightboxImg');document.querySelectorAll('.polaroid img').forEach(img=>img.addEventListener('click',()=>{lbImg.src=img.src;lightbox.classList.add('show')}));document.getElementById('close').addEventListener('click',()=>lightbox.classList.remove('show'));lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.remove('show')});
+</script>
+</body></html>
